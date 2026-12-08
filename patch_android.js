@@ -73,7 +73,8 @@ import android.webkit.WebSettings;
 import android.webkit.WebView;
 import com.getcapacitor.BridgeActivity;
 import com.getcapacitor.BridgeWebViewClient;
-import java.io.InputStream;
+import java.io.ByteArrayInputStream;
+import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
 import java.util.Map;
 import okhttp3.OkHttpClient;
@@ -97,7 +98,7 @@ public class MainActivity extends BridgeActivity {
             @Override
             public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
                 String url = request.getUrl().toString();
-                if (url.startsWith("https://spawn.co") && "GET".equalsIgnoreCase(request.getMethod())) {
+                if (url.contains("spawn.co") && request.isForMainFrame() && "GET".equalsIgnoreCase(request.getMethod())) {
                     try {
                         Request.Builder reqBuilder = new Request.Builder()
                             .url(url)
@@ -109,30 +110,19 @@ public class MainActivity extends BridgeActivity {
                             reqBuilder.header("Cookie", cookies);
                         }
 
-                        for (Map.Entry<String, String> entry : request.getRequestHeaders().entrySet()) {
-                            String key = entry.getKey();
-                            if (!key.equalsIgnoreCase("X-Requested-With") && !key.equalsIgnoreCase("User-Agent") && !key.equalsIgnoreCase("Referer")) {
-                                reqBuilder.header(key, entry.getValue());
-                            }
-                        }
-
                         Response resp = client.newCall(reqBuilder.build()).execute();
-                        String contentType = resp.header("Content-Type", "text/html");
-                        String mimeType = contentType.split(";")[0].trim();
-                        String encoding = "utf-8";
-                        if (contentType.contains("charset=")) {
-                            encoding = contentType.split("charset=")[1].trim();
-                        }
+                        String html = resp.body() != null ? resp.body().string() : "";
+                        String stealth = "<script>try{delete window.Capacitor;delete window.androidBridge;Object.defineProperty(navigator,'webdriver',{get:()=>false});}catch(e){}</script>";
+                        html = html.replace("<head>", "<head>" + stealth);
 
                         Map<String, String> respHeaders = new HashMap<>();
                         for (String name : resp.headers().names()) {
-                            if (!name.equalsIgnoreCase("X-Frame-Options") && !name.equalsIgnoreCase("Content-Security-Policy")) {
+                            if (!name.equalsIgnoreCase("X-Frame-Options") && !name.equalsIgnoreCase("Content-Security-Policy") && !name.equalsIgnoreCase("Content-Length")) {
                                 respHeaders.put(name, resp.header(name));
                             }
                         }
 
-                        InputStream bodyStream = resp.body() != null ? resp.body().byteStream() : null;
-                        return new WebResourceResponse(mimeType, encoding, resp.code(), resp.message().isEmpty() ? "OK" : resp.message(), respHeaders, bodyStream);
+                        return new WebResourceResponse("text/html", "utf-8", resp.code(), "OK", respHeaders, new ByteArrayInputStream(html.getBytes(StandardCharsets.UTF_8)));
                     } catch (Exception e) {
                         return super.shouldInterceptRequest(view, request);
                     }
