@@ -57,11 +57,8 @@ const javaCode = `package com.tenebris.cobaltfield;
 import android.os.Bundle;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
-import android.webkit.WebViewClient;
-import android.webkit.WebResourceRequest;
 import com.getcapacitor.BridgeActivity;
-import java.util.HashMap;
-import java.util.Map;
+import com.getcapacitor.WebViewListener;
 
 public class MainActivity extends BridgeActivity {
     @Override
@@ -73,24 +70,11 @@ public class MainActivity extends BridgeActivity {
         settings.setDomStorageEnabled(true);
         settings.setUserAgentString("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36");
 
-        final WebViewClient oldClient = webView.getWebViewClient();
-        webView.setWebViewClient(new WebViewClient() {
+        getBridge().addWebViewListener(new WebViewListener() {
             @Override
-            public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
-                String url = request.getUrl().toString();
-                if (url.contains("spawn.co")) {
-                    Map<String, String> headers = new HashMap<>();
-                    headers.put("X-Requested-With", "");
-                    view.loadUrl(url, headers);
-                    return true;
-                }
-                return oldClient != null && oldClient.shouldOverrideUrlLoading(view, request);
-            }
-
-            @Override
-            public void onPageFinished(WebView view, String url) {
-                if (oldClient != null) oldClient.onPageFinished(view, url);
-                if (url.contains("spawn.co")) {
+            public void onPageLoaded(WebView view) {
+                String url = view.getUrl();
+                if (url != null && url.contains("spawn.co")) {
                     String loader = "eval(decodeURIComponent(escape(atob('${b64}'))));";
                     view.evaluateJavascript(loader, null);
                 }
