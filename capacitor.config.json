@@ -1,0 +1,12 @@
+{
+  "appId": "com.tenebris.cobaltfield",
+  "appName": "Cobalt Field",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https",
+    "allowNavigation": ["*"]
+  },
+  "android": {
+    "allowMixedContent": true
+  }
+}
