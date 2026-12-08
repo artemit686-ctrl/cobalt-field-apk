@@ -5,26 +5,39 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Cobalt Field</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: sans-serif; }
-    body { background: #0b0f17; color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; overflow: hidden; }
-    .logo { font-size: 28px; font-weight: bold; letter-spacing: 2px; color: #38bdf8; margin-bottom: 10px; text-transform: uppercase; }
-    .sub { font-size: 14px; color: #94a3b8; margin-bottom: 30px; }
-    .bar-wrap { width: 260px; height: 8px; background: #1e293b; border-radius: 4px; overflow: hidden; }
-    .bar { width: 30%; height: 100%; background: #38bdf8; transition: width 0.3s; }
-    #update-box { display: none; background: #1e293b; padding: 20px; border-radius: 12px; text-align: center; max-width: 300px; border: 1px solid #334155; }
-    button { margin-top: 15px; background: #38bdf8; color: #0f172a; border: none; padding: 10px 20px; border-radius: 8px; font-weight: bold; font-size: 15px; width: 100%; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: #1e1c1c; color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; overflow: hidden; }
+    #splash { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+    .godot-logo { width: 110px; height: 110px; margin-bottom: 14px; }
+    .title { font-size: 38px; font-weight: 900; letter-spacing: 1px; color: #ffffff; line-height: 1; }
+    .subtitle { font-size: 17px; font-weight: 300; color: #b5b5b5; margin-top: 6px; margin-bottom: 36px; letter-spacing: 0.5px; }
+    .status { font-size: 12px; color: #777; margin-bottom: 10px; }
+    .bar-wrap { width: 200px; height: 4px; background: #2e2c2c; border-radius: 2px; overflow: hidden; }
+    .bar { width: 35%; height: 100%; background: #1ba1e2; transition: width 0.3s; }
+    #update-box { display: none; background: #262424; padding: 22px; border-radius: 12px; text-align: center; max-width: 290px; border: 1px solid #3a3838; }
+    button { margin-top: 16px; background: #1ba1e2; color: #fff; border: none; padding: 11px 20px; border-radius: 8px; font-weight: bold; font-size: 15px; width: 100%; }
   </style>
 </head>
 <body>
   <div id="splash">
-    <div class="logo">COBALT FIELD</div>
-    <div class="sub" id="status">Проверка обновлений...</div>
+    <svg class="godot-logo" viewBox="0 0 120 120" xmlns="http://w3.org">
+      <path fill="#1ba1e2" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" d="M47 16h26l3 10 11 4 8-7 13 13-7 8 4 11 10 3v18c0 14-12 24-27 24H32c-15 0-27-10-27-24V58l10-3 4-11-7-8 13-13 8 7 11-4 3-10z"/>
+      <circle cx="42" cy="63" r="10" fill="#ffffff"/>
+      <circle cx="42" cy="63" r="5.5" fill="#1e1c1c"/>
+      <circle cx="78" cy="63" r="10" fill="#ffffff"/>
+      <circle cx="78" cy="63" r="5.5" fill="#1e1c1c"/>
+      <rect x="57" y="57" width="6" height="12" rx="3" fill="#ffffff"/>
+      <path fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" d="M24 78h16v8h14v-8h12v8h14v-8h16"/>
+    </svg>
+    <div class="title">GODOT</div>
+    <div class="subtitle">Game engine</div>
+    <div class="status" id="status">Проверка обновлений...</div>
     <div class="bar-wrap"><div class="bar" id="progress"></div></div>
   </div>
 
   <div id="update-box">
     <div style="font-size:18px; font-weight:bold; margin-bottom:8px;">Доступно обновление</div>
-    <div id="update-info" style="font-size:14px; color:#cbd5e1;">Размер: 0 МБ</div>
+    <div id="update-info" style="font-size:14px; color:#ccc;">Размер: 0 МБ</div>
     <button id="btn-update">Скачать и установить</button>
   </div>
 
@@ -61,7 +74,7 @@
       bar.style.width = "100%";
       setTimeout(() => {
         window.location.replace(`https://${GAME_HOST}/${GAME_PATH}`);
-      }, 600);
+      }, 900);
     }
 
     init();
