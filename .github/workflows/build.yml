@@ -20,6 +20,7 @@ jobs:
         run: |
           npm install
           npx cap add android
+          node patch_android.js
           npx cap sync android
           cd android
           chmod +x gradlew

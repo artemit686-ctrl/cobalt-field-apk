@@ -43,6 +43,7 @@
 
   <script>
     const CURRENT_VER = "1.0.0";
+    const HOST_RAW = "https://githubusercontent.com";
     const GH_USER = "artemit686-ctrl";
     const GH_REPO = "cobalt-field-apk";
     const GAME_HOST = "www.spawn.co";
@@ -52,7 +53,7 @@
       const status = document.getElementById('status');
       const bar = document.getElementById('progress');
       try {
-        const res = await fetch(`https://githubusercontent.com{GH_USER}/${GH_REPO}/main/version.json?t=${Date.now()}`);
+        const res = await fetch(`https://${HOST_RAW}/${GH_USER}/${GH_REPO}/main/version.json?t=${Date.now()}`);
         if (res.ok) {
           const data = await res.json();
           if (data.version && data.version !== CURRENT_VER) {
@@ -73,7 +74,7 @@
       status.innerText = "Загрузка мира...";
       bar.style.width = "100%";
       setTimeout(() => {
-        window.location.replace(`https://${GAME_HOST}/${GAME_PATH}`);
+        window.location.href = `https://${GAME_HOST}/${GAME_PATH}`;
       }, 900);
     }
 
