@@ -15,12 +15,11 @@ jobs:
       - uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
-          java-version: '17'
+          java-version: '21'
       - name: Install and Build Android
         run: |
           npm install
           npx cap add android
-          sed -i 's/android:hardwareAccelerated="true"/android:hardwareAccelerated="true" android:largeHeap="true"/g' android/app/src/main/AndroidManifest.xml || true
           npx cap sync android
           cd android
           chmod +x gradlew
